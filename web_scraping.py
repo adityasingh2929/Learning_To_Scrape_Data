@@ -23,6 +23,9 @@
 
 
 import requests
+import os
+
+os.mkdir("htmls")
 
 for i in range(1,51):
     a = requests.get(f"https://books.toscrape.com/catalogue/page-{i}.html")
