@@ -1,6 +1,4 @@
-import requests
-
-# Important requests module info:
+# Important requests module info:  (two types of requests when dealing with the websites (HTTP), get and post)
 '''
         response property. Its used for:
             1. sending http requests 
@@ -20,3 +18,13 @@ import requests
             403 = Forbidden
             500 = Internal server error
 '''
+
+# We download the webpages using 'requests' module because we want to download the webpages. We do so in order to avoid hitting the server many times, or else we'll get blocked.
+
+
+import requests
+
+for i in range(1,51):
+    a = requests.get(f"https://books.toscrape.com/catalogue/page-{i}.html")
+    with open(f"htmls/page_{i}.html", "w", encoding="utf-8") as f:
+        f.write(a.text)
